@@ -6,13 +6,15 @@ from unit import Unit
 
 
 class Canvas(tk.Canvas):
-    def __init__(self, master, height, width,area):
+    def __init__(self, master, height, width,area,player_speed,bot_speed):
         super().__init__(
             master,
             width=width,
             height=height,
 
         )
+        self.bot_speed = bot_speed
+        self.player_speed = player_speed
         self.area = area
         self.winer = None
         self.height = height
@@ -22,8 +24,8 @@ class Canvas(tk.Canvas):
         self.maze.display_maze()
 
 
-        self.player = Unit(self,self.maze.ret_marti(),1, self.height, self.width,self.maze.ret_passages(),self.maze.center())
-        self.bot = Bot(self, self.maze.ret_marti(),1, self.height, self.width,self.maze.ret_passages(),self.maze.last,self.maze.center())
+        self.player = Unit(self,self.maze.ret_marti(),self.player_speed, self.height, self.width,self.maze.ret_passages(),self.maze.center())
+        self.bot = Bot(self, self.maze.ret_marti(),self.bot_speed, self.height, self.width,self.maze.ret_passages(),self.maze.last,self.maze.center())
         self.bot.create_bot()
 
 

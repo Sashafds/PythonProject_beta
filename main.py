@@ -13,6 +13,8 @@ class Window(tk.Tk):
         self.rowconfigure(0, weight=1)
         self.columnconfigure(0, weight=1)
         self.area = 10
+        self.player_speed = 1
+        self.bot_speed = 1
         self.pages = {}
 
         self.page1 = Page1(self, self.pages, self.HEIGHT, self.WIDTH)
@@ -47,7 +49,7 @@ class Page1(tk.Frame):
         )
         self.buttom_setting = tk.Button(
             self,
-            text="setting",
+            text="Settings",
             background="gray16",
             foreground="white smoke",
             activebackground="gray12",
@@ -80,7 +82,7 @@ class Page2(tk.Frame):
         self.configure(background="gray16")
         self.area = area
 
-        self.canves = Canvas(self,self.HEIGHT,self.WIDTH,self.area)
+        self.canves = Canvas(self,self.HEIGHT,self.WIDTH,self.area,self.master.bot_speed,self.master.player_speed)
         self.canves.grid(row=0, column=0, sticky="nsew")
         self.check_win()
 
@@ -139,14 +141,24 @@ class Page2(tk.Frame):
 class Page_setting(tk.Frame):
     def __init__(self, master):
         tk.Frame.__init__(self, master)
+        self.master = master
         self.configure(background="gray16")
         for i in range(10):
             self.rowconfigure(i, weight=1)
         self.columnconfigure(0, weight=1)
         self.columnconfigure(1,weight=1)
 
+
+
         self.slader = tk.Scale(self,from_=5,to=20,orient=tk.HORIZONTAL,background="gray16",foreground="white",bd=0,highlightthickness=0,relief="flat")
         self.slader.grid(row=4, column=1, sticky="ews")
+
+        self.slader_speed_pl = tk.Scale(self,from_=0,to=5,orient=tk.HORIZONTAL,background="gray16",foreground="white",bd=0,highlightthickness=0,relief="flat")
+        self.slader_speed_pl.grid(row=3, column=1, sticky="ews")
+
+        self.slader_speed_bot = tk.Scale(self,from_=0,to=5,orient=tk.HORIZONTAL,background="gray16",foreground="white",bd=0,highlightthickness=0,relief="flat")
+        self.slader_speed_bot.grid(row=2, column=1, sticky="ews")
+
         self.text = tk.Label(self,background="gray16",foreground="white",text="Ширина лабіринту:",font=("Arial", 12))
         self.text.grid(row=4, column=0, sticky="se")
         self.text = tk.Label(self,background="gray16",foreground="white",text="Швиткість:",font=("Arial", 12))
@@ -159,10 +171,19 @@ class Page_setting(tk.Frame):
             text="Exit"
             ,fg="white"
             ,relief="solid"
-            ,command=self.destroy,
+            ,command= self.destroy,
             font=("Arial", 12)
             ,bd=0,highlightthickness=0,background="gray",activebackground="gray12",activeforeground="white",width=15,height=2)
         self.buttom_exit.grid(row=10, column=1, sticky="es")
+
+    def save_exit_setting(self):
+        self.master.area = self.slader.get()
+        self.master.player_speed = self.slader_speed_pl.get()
+        self.master.bot_speed = self.slader_speed_bot.get()
+        self.destroy()
+
+
+
 window = Window()
 window.mainloop()
 
