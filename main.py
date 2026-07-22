@@ -149,6 +149,11 @@ class Page_setting(tk.Frame):
         self.slader.grid(row=4, column=1, sticky="ews")
         self.text = tk.Label(self,background="gray16",foreground="white",text="Ширина лабіринту:",font=("Arial", 12))
         self.text.grid(row=4, column=0, sticky="se")
+        self.text = tk.Label(self,background="gray16",foreground="white",text="Швиткість:",font=("Arial", 12))
+        self.text.grid(row=3, column=0, sticky="se")
+        self.text = tk.Label(self,background="gray16",foreground="white",text="Швиткість бота:",font=("Arial", 12))
+        self.text.grid(row=2, column=0, sticky="se")
+
         self.buttom_exit = tk.Button(
             self,
             text="Exit"
